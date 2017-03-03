@@ -10,6 +10,23 @@ You can generate json schema out of C# class.
 In my example I have person class and I want to create json schema for this class.
 Below is my test case for that.
 
+```c#
+public class Person
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+        public Address Address { get; set; }
+    }
+ public class Address
+    {
+        public List<AddressLine> AddressLines { get; set; }
+    }
+public class AddressLine
+    {
+        public string Line { get; set; }
+    }
+```
+
 ![generate schema](https://cloud.githubusercontent.com/assets/330383/23569964/1e6a1f6c-0030-11e7-8464-e9f2bd6d2fbc.png)
 
 ## Schema Validation
