@@ -44,8 +44,33 @@ Then I validated wrong person json , I put Age as string value and validation fa
 
 # Nuget for code generation
 
+I can generate Typescript classes out of C# class for that we have to install code generation related packages.
 install code generation nuget package.
+
 ![](https://cloud.githubusercontent.com/assets/330383/23565769/ee4df79e-001c-11e7-99b1-bc1c3d64a385.PNG)
+
+Now You can write below code to get typescript class from c# person class.
+```c#
+ [Fact]
+        public void I_Can_Generate_Typescript_Person()
+        {
+           
+            var schema = GetPersonJsonSchema();
+
+            var generator = new TypeScriptGenerator(schema);
+            
+            var code = generator.GenerateFile();
+            
+            Assert.NotNull(code);
+
+            var type = generator.GenerateType("person");
+
+             Assert.NotNull(type);
+        }
+```
+
+
+
 
 
 
