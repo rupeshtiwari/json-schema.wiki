@@ -51,17 +51,13 @@ install code generation nuget package.
 
 Now You can write below code to get typescript class from c# person class.
 ```c#
- [Fact]
+[Fact]
         public void I_Can_Generate_Typescript_Person()
         {
            
             var schema = GetPersonJsonSchema();
 
             var generator = new TypeScriptGenerator(schema);
-            
-            var code = generator.GenerateFile();
-            
-            Assert.NotNull(code);
 
             var type = generator.GenerateType("person");
 
